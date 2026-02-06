@@ -1,0 +1,450 @@
+*{
+    margin: 0; /* Dış boşlukları sıfırla */
+    padding: 0; /* İç boşlukları sıfırla */
+    box-sizing: border-box; /* Kutuların taşmasını engelle */
+}
+
+body {
+    background-color: #f9f7f2;; /* Arka plan rengini ayarla */
+    color: #4a403a; /* Yazı rengini ayarla */
+    font-family: 'Segoe UI'; /* Yazı tipini ayarla */
+}
+
+.logo {
+    font-size: 24px; /* Logo yazı boyutunu ayarla */
+    font-weight: bold; /* Yazıyı kalınlaştır */
+    color: #b07d62; /* Yazının rengini ayarla */
+    letter-spacing: 2px; /* Harflerin arasındaki mesafeyi ayarla */
+    text-transform: uppercase; /* Harfleri büyüt */
+}
+
+header{
+    background-color: #ffffff; /*Menü rengini ayarla */
+    display:flex; /* Header'ın içindekileri yan yana diz */
+    justify-content: space-between; /* Birini en sola diğerini en sağa gönder */
+    align-items: center; /* Yukarı aşağı ortala */
+    padding: 20px 40px; /* Kenar boşluklarını ayarla */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); /* Gölge ekle*/
+}
+
+
+
+nav ul {
+    display: flex; /* Linkleri yan yana diz */
+    gap: 30px; /* Mesafeyi ayarla */
+    list-style: none; /* Madde işaretlerini yok et */
+}
+
+nav a {
+    text-decoration: none; /* Altındaki çizgiyi kaldır */
+    color: #b07d62; /* Yazı rengini ayarla */
+    font-weight: bold; /* Yazıyı kalınlaştır */
+    font-size: 18px; /* Yazı boyutunu ayarla */
+}
+
+nav a:hover {
+    color: #b07d62; /*İmleç üzerine gelince renk değiştirsin */
+}
+
+footer {
+    background-color: #4a403a; /* Zemin rengini ayarla */
+    text-align: center; /* İçindeki her şeyi ortala */
+    padding: 60px 0; /* Dikey boşluk */
+    margin-top: 80px; /* Üst kısımla arayı aç */
+    width: 100%;
+}
+
+footer a {
+   background-color: transparent; /* İçini şeffaf yap */
+    color: #ffffff; /* Yazı rengini ayarla */
+    border: 2px solid #b07d62; /* Çerçeveyi ayarla */
+    padding: 15px 40px;
+    border-radius: 50px; /* Tam yuvarlak buton */
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none; /* ALtındaki çizgiyi kaldır */
+}
+
+footer a:hover {
+    background-color: #b07d62; /* İmleç üzerine gelince içi dolsun */
+    transform: scale(1.05); /* Hafifçe büyüsün */
+}
+
+.hero-container {
+    display: flex; /* Yazı ve Resmi yan yana getir */
+    align-items: center; /* Dikey olarak ortala */
+    justify-content: space-between; /* Aralarını açarak yay */
+    padding: 60px 100px; /* Kenarlarına boşluk ver */
+    gap: 50px; /* Yazı ile resim arasında boşluk olsun */
+    min-height: 60vh; /* Sayfanın en az %60'ını kaplasın */
+}
+
+.hero-yazi h1 {
+    font-size: 72px;        /* Büyük başlık */
+    color: #4a403a;
+    margin-bottom: 25px;    /* Altındaki paragrafla arayı aç */
+    line-height: 1.1;       /* Satır aralığını sıkılaştır */
+    font-weight: 800;       /* Çok kalın yazı */
+}
+
+.hero-yazi p {
+    font-size: 22px;      /* 18'den 22'ye çıkardık */
+    color: #7d7068;
+    margin-bottom: 40px;
+    max-width: 80%;       /* Yazı çok uzamasın, şık dursun */
+}
+
+.hero-yazi button {
+    padding: 15px 40px;
+    background-color: #b07d62;
+    color: white;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px; /* Köşesini hafif yuvarla */
+    transition: 0.3s;
+}
+
+.hero-yazi button:hover {
+    background-color: #4a403a; 
+}
+
+.hero-resim {
+    flex: 1; 
+    display: flex;
+    justify-content: center; /* Resmi kendi kutusunda ortala */
+}
+
+.hero-resim img {
+    width: 100%; /* Kutunun genişliği kadar uza */
+    max-width: 500px; /* En fazka 500px olsun */
+    border-radius: 20px; /* Köşeleri yumuşat */
+    box-shadow: 20px 20px 0px rgba(176, 125, 98, 0.15); /* Gölge ver */
+}
+
+/* --- MOBİL UYUMLULUK (Ekran 768px veya daha küçükse bu kurallar devreye girsin) --- */
+@media (max-width: 768px) {
+    .hero-container {
+        flex-direction: column-reverse; /* Resmi Üste, Yazıyı Alta alır */
+        text-align: center; /* Yazıları ortala */
+        height: auto; /* Sabit yüksekliği iptal et */
+        padding: 40px 20px; /* Boşlukları daralt */
+    }
+
+    .hero-yazi {
+        padding-right: 0; /* Sağdaki boşluğu sıfırla */
+        width: 100%; /* Genişliği tam kullan */
+    }
+
+    .hero-resim {
+        margin-bottom: 30px; /* Yazıyla arasına mesafe koy */
+        width: 100%;
+    }
+
+    .hero.resim img {
+        max-width: 80%;
+    }
+
+    header {
+        flex-direction: column; /* Logo üste, menü alta olsun */
+        gap: 20px;
+    }
+
+    nav ul {
+        flex-direction: column; /* Linkleri alt alta diz */
+        gap: 15px; /* Aralarını aç */
+        text-align: center;
+    }
+
+
+}
+
+.page-header {
+    text-align: center; /* Başlığı ortala */
+    padding: 50px 20px;
+    display: block; /* Header'ın flex özelliğini iptal et */
+}
+
+.page-header h1 {
+    font-size: 48px;
+    color: #4a403a;
+    margin-bottom: 10px;
+}
+
+.pricing-wrapper {
+    display: flex; /* Kartları yan yana diz */
+    justify-content: center; /* Sayfanın ortasında topla */
+    gap: 30px; /* Kartların arasına boşluk koy */
+    flex-wrap: wrap; /* Sığmayan kartı alt satıra geçir */
+    padding: 0 20x 80px 20px;
+    margin-top: 30px; /* Başlıkla çarpışmayı önle */
+}
+
+.card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb; /* Çerçeve ayarları */
+    border-radius: 20px; /* Köşeleri yumuşat */
+    width: 350px; /* Kart genişliğini sabitle */
+    text-align: center;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* Karta gölge verme */
+    transition: 0.3s;
+    display: flex; /* Kart içeriğini düzenle */
+    flex-direction: column; /* İçerikleri alt alta diz */
+    justify-content: space-between; /* İçerikleri karta yay */
+}
+
+.card:hover {
+    transform: translateY(-10px); /* İmleç üzerine gelince yükselt */
+    box-shadow: 0 20px 40px rgba(176, 125, 98, 0.2); /* Gölgeyi derinleştir */
+    border-color: #b07d62; /* Çerçeve rengini değiştir */
+}
+
+.card.popular {
+    border: 2px solid #b07d62; /* Renkli kalın çerçeve */
+    transform: scale(1.05); /* Diğerlerinden %5 daha büyük dursun */
+    position: relative; /* Rozeti konumlandır */
+    z-index: 10; /* Diğer kartların önüne geçir */
+}
+
+.badge {
+    background-color: #b07d62;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    position: absolute; /* Kartın üzerine yapıştır */
+    top: -15px; /* Kartın tepesinden dışarı taşır */
+    left: 50%; /* Yatayda ortala */
+    transform: translateX(-50%); /* Tam merkeze hizala */
+}
+
+.card-header h3 {
+    font-size: 24px;
+    color: #4a403a;
+    margin-bottom: 20px;
+}
+
+.price-box {
+    font-size: 48px;
+    color: #b07d62; /* Fiyatın rengini ayarla */
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.currency {
+    font-size: 24px; vertical-align: top; /* TL simgesini yukarı al */
+}
+
+.period {
+    font-size: 16px; color: #9ca3af; /* adet yazısını gri yap */
+}
+
+.card-body ul {
+    list-style: none; /* Noktaları tamamen kaldır */
+    padding: 0;
+    margin: 0;
+}
+
+.card-body ul li {
+    margin-bottom: 15px;
+    color: #4b5563;
+}
+
+.card-body ul li.disabled {
+    color: #d1d5db; /* Pasif özellikler silik olsun */
+    text-decoration: line-through; /* Üstünü çiz */
+}
+
+.card-footer .btn {
+    text-decoration: none; /* Linkin altındaki o çirkin çizgiyi sil */
+    color: #b07d62; /* Yazı rengini Rose Gold yap */
+    border: 1px solid #b07d62; /* Etrafına ince bir çerçeve çiz */
+    background-color: transparent; /* Arka planı şeffaf yap */
+    
+    
+    display: inline-block; /* Linkin kutu gibi davranmasını sağla */
+    padding: 10px 25px; 
+    border-radius: 50px; /* Kenarları yuvarla */
+    font-weight: bold; /* Yazıyı kalınlaştır */
+    transition: 0.3s; /* Renk değişimi yumuşak olsun */
+}
+
+.card-footer .btn:hover {
+   background-color: #b07d62; /* İçi Rose Gold dolsun */
+    color: #ffffff; /* Yazısı beyaz olsun */
+}
+
+.card.popular .btn-primary {
+    background-color: #b07d62;
+    color: #ffffff !important;  /* !important: Yazı rengini zorla BEYAZ yap */
+}
+
+.card.popular .btn-primary:hover {
+    background-color: #4a403a;  /* Hoverda koyulaş */
+}
+
+.back-link {
+    text-align: center;
+    margin-top: 60px; /* Kartlardan uzaklaş */
+    padding-bottom: 50px; /* Sayfa dibine yapışmasın */
+    display: block;
+}
+
+.back-link a {
+    color: #b07d62;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    
+    .hero-container {
+        flex-direction: column-reverse; /* Mobilde resmi üste, yazıyı alta al */
+        text-align: center; /* Yazıları ortala */
+        height: auto;
+        padding: 40px 20px;
+    }
+
+    .hero-yazi { padding-right: 0; width: 100%; }
+    .hero-yazi h1 { font-size: 42px; } /* Mobilde başlığı küçült */
+    
+    .hero-resim { margin-bottom: 30px; width: 100%; }
+    .hero-resim img { max-width: 80%; }
+
+    header { flex-direction: column; gap: 20px; } /* Menüyü alt alta al */
+    nav ul { flex-direction: column; gap: 15px; text-align: center; }
+
+    .pricing-wrapper {
+        flex-direction: column; /* Kartları yan yana değil, alt alta diz */
+        align-items: center;
+    }
+    
+    .card { width: 100%; max-width: 350px; } /* Mobilde kart genişliğini ayarla */
+    .card.popular { transform: none; } /* Mobilde büyüme efektini iptal et */
+}
+
+.team-container {
+    display: flex; /* İçindeki her şeyi yan yana diz */
+    justify-content: center; /* Kartları sayfanın ortasına topla */
+    gap: 20px; /*Kartların arasında 20px boşluk bırak. */
+    padding: 50px; /* Kutuya dış boşluk ver */
+    flex-wrap: wrap; /* Ekran küçülürse kartlar alt alta geçsin */
+
+}
+
+.team-card {
+    width: 250px; /* Kartların genişliği */
+    height: 350px; /* Kartın boyu */
+    perspective: 1000px; /* 3D efekti için */
+}
+
+.card-inner {
+    position: relative; /* Ön ve arka yüzleri konumlandırmak için referans */
+    width: 100%; /* Dış kutunun tüm genişliğini kapla */
+    height: 100%; /* Dış kutunun tüm boyunu kaplar */
+    transition: transform 0.8s; /* Dönme hareketinin süresi */
+    transform-style: preserve-3d; /* Ön ve arka kısım 3D olsun */
+}
+
+.team-card:hover.card-inner{
+    transform: rotateY(180deg);
+}
+
+.card-front img {
+    width: 100%; /* Resim kartın genişliğine yayılsın */
+    height: 400px; /* Resmin yüksekliği sabit kalsın */
+    object-fit: cover; /* Resim bozulmadan (basılmadan) kutuyu doldursun */
+    object-position: top;  /* Resim kesilecekse alttan kes */
+    border-radius: 10px 10px 0 0; /* Köşeleri yumuşat */
+}
+
+.team-card {
+    background-color: transparent; /* Arka planı şeffaf yap */
+    width: 300px; /* Genişliği 300px ayarla */
+    height: 450px; /* Yüksekliği 450px ayarla */
+    perspective: 1000px; /* 3D derinlik etkisi ver */
+    
+}
+
+.card-inner {
+    position: relative; /* Konumlandırma referansı oluştur */
+    width: 100%; /* Genişliği tam kapla */
+    height: 100%; /* Yüksekliği tam kapla */
+    text-align: center; /* Metni merkeze al */
+    transition: transform 0.8s; /* Dönüş hızı */
+    transform-style: preserve-3d; /* Çocuk öğeleri 3D tut */
+}
+
+.team-card:hover .card-inner{
+    transform:rotateY(180deg); /* Kartı Y ekseninde döndür */
+}
+
+.card-front, .card-back {
+    position: absolute; /* Önyüz ve arkayüzü üst üste bindir */
+    width: 100%; /* Genişliği sabitle */
+    height: 100%; /* Yüksekliği sabitle */
+    -webkit-backface-visibility: hidden; /* Arka tarafı gizle */
+    backface-visibility: hidden;  /* Arka tarafın görünürlüğünü kapat */
+    border-radius: 10px; /* Köşeleri yuvarla */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Hafif gölge ekle */
+}
+
+.card-back {
+    background-color: #f8f1e9; /* Arka yüz rengi */
+    transform: rotateY(180deg); /* Arka yüzü ters konumlandır */
+    display: flex; /* Esnek kutu modeline geç */
+    flex-direction: column; /* İçeriği dikey diz */
+    justify-content: center; /* İçeriği dikeyde ortala */
+    align-items: center; /* İçeriği yatayda ortala */
+    padding: 20px; /* İç boşluk ver */
+}
+
+/* Butonun dışındaki kapsayıcıyı ortalayalım veya sola yaslayalım */
+.nav-container {
+    padding: 30px 50px; /* Üst ve yan boşlukları ayarla */
+    display: flex; /* Navigasyon öğelerini esnek diz */
+}
+
+.back-button {
+    display: inline-block; /* Satır içi blok yapısı kur */
+    padding: 12px 25px; /* Buton içi boşluğu belirle */
+    background-color: transparent; /* Arka planı boş bırak */
+    color: #4a4a4a; /* Yazı rengini ayarla */
+    border: 1.5px solid #4a4a4a; /* Çerçeve kalınlığını belirle */
+    border-radius: 30px; /* Butonu oval yap */
+    text-decoration: none; /* Alt çizgiyi kaldır */
+    font-weight: 500; /* Yazı kalınlığını orta yap */
+    font-size: 14px; /* Yazı boyutunu belirle */
+    transition: all 0.4s ease-in-out; /* Geçiş efektini yumuşat */
+    letter-spacing: 1px; /* Harf aralığını aç */
+}
+
+.back-button:hover {
+    background-color: #4a4a4a; /* Üzerine gelince içini doldur */
+    color: #ffffff; /* Yazıyı beyaz yap */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Gölgeyi belirginleştir */
+    transform: translateY(-3px); /* Hafifçe yukarı kaydır  */
+}
+
+.team-intro {
+    text-align: center; /* Tüm metni ortala */
+    padding: 80px 20px 40px; /* Alan boşluklarını ayarla */
+    max-width: 900px; /* Maksimum genişliği sınırla */
+    margin: 0 auto; /* Sayfada ortala */
+}
+
+.team-intro h1 {
+    font-size: 3rem; /* Başlık boyutunu büyüt */
+    color: #2c3e50; /* Başlık rengini belirle */
+    margin-bottom: 20px; /* Alt boşluk bırak */
+    letter-spacing: 3px; /* Harf arasını aç */
+    font-weight: 700; /* Başlığı kalınlaştır */
+}
+
+.team-intro p {
+    font-size: 1.2rem; /* Paragraf boyutunu ayarla */
+    color: #555; /* Paragraf rengini belirle */
+    line-height: 1.8; /* Satır yüksekliğini artır */
+    font-style: italic; /* Yazıyı eğik yap */
+}
